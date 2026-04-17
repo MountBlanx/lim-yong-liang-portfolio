@@ -1,0 +1,368 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="Lim Yong Liang" description="Vice Head Prefect · Platoon Commander · Writer">
+
+  <!-- ─── Nav ──────────────────────────────────────────────────────── -->
+  <nav id="main-nav">
+    <a href="/" class="nav-logo">LYL</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="/pb">Prefectorial Board</a></li>
+      <li><a href="#sjb">St. John's Brigade</a></li>
+      <li><a href="#writing">Writing</a></li>
+    </ul>
+  </nav>
+
+  <!-- ─── Rain canvas (fixed overlay) ─────────────────────────────── -->
+  <canvas
+    id="rain-canvas"
+    style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;"
+  ></canvas>
+
+  <!-- ─── HERO ──────────────────────────────────────────────────────── -->
+  <section
+    id="hero"
+    style="position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;z-index:2;overflow:hidden;"
+  >
+    <!-- CJK backdrop glyphs -->
+    <span class="cjk-backdrop" style="font-size:clamp(10rem,24vw,22rem);color:rgba(0,212,255,0.055);top:-4%;left:-3%;transform:rotate(-6deg);">志</span>
+    <span class="cjk-backdrop" style="font-size:clamp(8rem,18vw,17rem);color:rgba(255,136,0,0.04);bottom:0%;right:2%;transform:rotate(4deg);">思</span>
+    <span class="cjk-backdrop" style="font-size:clamp(6rem,12vw,12rem);color:rgba(0,212,255,0.03);top:15%;right:18%;transform:rotate(-2deg);">行</span>
+    <span class="cjk-backdrop" style="font-size:clamp(5rem,10vw,10rem);color:rgba(255,255,255,0.02);bottom:20%;left:8%;transform:rotate(3deg);">仁</span>
+
+    <!-- SVG neon sign — top right -->
+    <div class="neon-sign" style="position:absolute;top:5rem;right:3rem;opacity:0.55;">
+      <svg width="110" height="70" viewBox="0 0 110 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="1" y="1" width="108" height="68" rx="2" stroke="#00d4ff" stroke-width="1.2"/>
+        <rect x="8" y="8" width="94" height="54" rx="1" stroke="#00d4ff" stroke-width="0.5" opacity="0.4"/>
+        <text x="55" y="30" text-anchor="middle" font-family="'Josefin Sans',sans-serif" font-size="8" letter-spacing="3" fill="#00d4ff" opacity="0.9" font-weight="300">CATHOLIC</text>
+        <text x="55" y="44" text-anchor="middle" font-family="'Josefin Sans',sans-serif" font-size="8" letter-spacing="3" fill="#00d4ff" opacity="0.9" font-weight="300">HIGH SCH</text>
+        <line x1="18" y1="52" x2="92" y2="52" stroke="#00d4ff" stroke-width="0.5" opacity="0.3"/>
+        <text x="55" y="60" text-anchor="middle" font-family="'Josefin Sans',sans-serif" font-size="5.5" letter-spacing="2.5" fill="#00d4ff" opacity="0.5" font-weight="300">SINGAPORE</text>
+      </svg>
+    </div>
+
+    <!-- SVG neon sign — bottom left (amber) -->
+    <div class="neon-sign-amber" style="position:absolute;bottom:6rem;left:2.5rem;opacity:0.5;">
+      <svg width="80" height="90" viewBox="0 0 80 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="40" y1="0" x2="40" y2="90" stroke="#ff8800" stroke-width="0.7" opacity="0.4"/>
+        <line x1="0" y1="45" x2="80" y2="45" stroke="#ff8800" stroke-width="0.7" opacity="0.4"/>
+        <circle cx="40" cy="45" r="28" stroke="#ff8800" stroke-width="1"/>
+        <circle cx="40" cy="45" r="18" stroke="#ff8800" stroke-width="0.5" opacity="0.5"/>
+        <circle cx="40" cy="45" r="4" fill="#ff8800" opacity="0.6"/>
+        <text x="40" y="20" text-anchor="middle" font-family="'Josefin Sans',sans-serif" font-size="5" letter-spacing="1.5" fill="#ff8800" opacity="0.7">PB</text>
+        <text x="40" y="78" text-anchor="middle" font-family="'Josefin Sans',sans-serif" font-size="5" letter-spacing="1.5" fill="#ff8800" opacity="0.7">SJB</text>
+      </svg>
+    </div>
+
+    <!-- Hero content -->
+    <div style="position:relative;z-index:3;text-align:center;padding:0 2rem;">
+      <p class="t-label" style="color:rgba(255,255,255,0.35);margin-bottom:1.5rem;letter-spacing:0.5em;">Catholic High School · Singapore</p>
+      <h1 class="t-hero glow-cyan" style="color:#fff;">Lim Yong<br/>Liang</h1>
+      <div style="margin:2rem auto;width:5rem;height:1px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);opacity:0.5;"></div>
+      <p class="t-label" style="color:var(--amber);text-shadow:var(--glow-amber);letter-spacing:0.45em;">Leader &nbsp;·&nbsp; Commander &nbsp;·&nbsp; Writer</p>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="scroll-indicator">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ─── THRESHOLD ─────────────────────────────────────────────────── -->
+  <section id="threshold">
+    <canvas id="threshold-canvas"></canvas>
+    <div id="threshold-text" style="position:relative;z-index:2;text-align:center;opacity:0;transition:opacity 1.2s ease;">
+      <p class="t-label" style="color:rgba(26,26,26,0.4);letter-spacing:0.6em;">Through the glass</p>
+    </div>
+  </section>
+
+  <!-- ─── SEVERANCE WORLD ───────────────────────────────────────────── -->
+  <div id="sv-world-start" class="sv-world">
+
+    <!-- ─── ABOUT ────────────────────────────────────────────────────── -->
+    <section id="about" class="section-pad" style="border-bottom:1px solid var(--sv-rule);">
+      <div class="content-inner" style="max-width:900px;margin:0 auto;padding:0 3rem;">
+
+        <div class="reveal" style="margin-bottom:4rem;">
+          <p class="t-label" style="color:var(--sv-green);margin-bottom:1.2rem;">Who I Am</p>
+          <p style="font-size:clamp(1.1rem,2.2vw,1.4rem);font-family:var(--f-display);font-weight:300;line-height:1.7;color:var(--sv-text);max-width:680px;letter-spacing:0.02em;">
+            I am a Year 4 Integrated Programme student at Catholic High School. I lead, I serve, and I write — three practices that are, to me, versions of the same thing: the effort to understand people and give form to what matters.
+          </p>
+        </div>
+
+        <div class="reveal" style="margin-bottom:3rem;">
+          <p class="t-label" style="color:var(--sv-muted);margin-bottom:0.5rem;letter-spacing:0.3em;">What I Do</p>
+        </div>
+
+        <div class="reveal">
+          <div class="role-item">
+            <span class="role-item-num">01</span>
+            <div>
+              <p class="role-item-title">Vice Head Prefect (Development)</p>
+              <p class="role-item-sub">Catholic High School Prefectorial Board — building the systems and culture behind student leadership</p>
+            </div>
+          </div>
+          <div class="role-item">
+            <span class="role-item-num">02</span>
+            <div>
+              <p class="role-item-title">Platoon Commander</p>
+              <p class="role-item-sub">St. John's Brigade, Catholic High School — leading a platoon in first aid, discipline, and service</p>
+            </div>
+          </div>
+          <div class="role-item">
+            <span class="role-item-num">03</span>
+            <div>
+              <p class="role-item-title">Writer</p>
+              <p class="role-item-sub">English Talent Development Programme — poetry, prose, and the careful work of putting things into words</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ─── PREFECTORIAL BOARD FEATURE ──────────────────────────────── -->
+    <section id="pb-feature" style="border-bottom:1px solid var(--sv-rule);">
+      <div class="feature-section">
+
+        <div class="reveal">
+          <div class="feature-accent-line amber"></div>
+          <p class="feature-label amber">Prefectorial Board</p>
+          <h2 class="t-section" style="color:var(--sv-text);margin-bottom:1.5rem;">Vice Head<br/>Prefect<br/>(Development)</h2>
+          <p style="font-size:0.72rem;color:var(--sv-muted);letter-spacing:0.2em;text-transform:uppercase;font-family:var(--f-display);">Catholic High School · 2025–2026</p>
+        </div>
+
+        <div class="reveal" style="padding-top:1rem;">
+          <p class="feature-body" style="margin-bottom:1.5rem;">
+            The Development portfolio within the Prefectorial Board is the long-term work: building the frameworks, programmes, and culture that outlast any individual's tenure. I oversee the development of prefects as a cohort — their training, values, and capacity to lead.
+          </p>
+          <p class="feature-body">
+            My role asks me to think not just about today's school, but about the school two years from now. That tension between the immediate and the structural is something I return to often.
+          </p>
+          <a href="/pb" class="feature-link amber">Read in full</a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ─── ST. JOHN'S BRIGADE ──────────────────────────────────────── -->
+    <section id="sjb" style="border-bottom:1px solid var(--sv-rule);">
+      <div class="feature-section">
+
+        <div class="reveal">
+          <div class="feature-accent-line"></div>
+          <p class="feature-label">St. John's Brigade</p>
+          <h2 class="t-section" style="color:var(--sv-text);margin-bottom:1.5rem;">Platoon<br/>Commander</h2>
+          <p style="font-size:0.72rem;color:var(--sv-muted);letter-spacing:0.2em;text-transform:uppercase;font-family:var(--f-display);">Catholic High School · 2024–2026</p>
+        </div>
+
+        <div class="reveal" style="padding-top:1rem;">
+
+          <p class="feature-body" style="margin-bottom:2.5rem;">
+            As a Platoon Commander in St. John's Brigade, I am responsible for the training, conduct, and morale of my platoon. First aid is the visible curriculum — but the real work is building the kind of trust that holds under pressure.
+          </p>
+
+          <div style="display:flex;flex-direction:column;gap:1.5rem;">
+            <div class="reveal">
+              <span class="seq-num" style="display:block;margin-bottom:0.4rem;">01</span>
+              <p style="font-size:0.88rem;font-family:var(--f-display);font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--sv-text);margin-bottom:0.25rem;">First Aid Certification Training</p>
+              <p style="font-size:0.8rem;color:var(--sv-muted);line-height:1.65;">Designing and delivering training sessions that bring cadets from novice to certified first-aider. The challenge is not content — it is confidence.</p>
+            </div>
+            <div class="reveal">
+              <span class="seq-num" style="display:block;margin-bottom:0.4rem;">02</span>
+              <p style="font-size:0.88rem;font-family:var(--f-display);font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--sv-text);margin-bottom:0.25rem;">Annual Parade Command</p>
+              <p style="font-size:0.8rem;color:var(--sv-muted);line-height:1.65;">Led my platoon through the Annual Ceremonial Parade — a test of precision, composure, and collective pride in uniform.</p>
+            </div>
+            <div class="reveal">
+              <span class="seq-num" style="display:block;margin-bottom:0.4rem;">03</span>
+              <p style="font-size:0.88rem;font-family:var(--f-display);font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--sv-text);margin-bottom:0.25rem;">Camp Leadership</p>
+              <p style="font-size:0.8rem;color:var(--sv-muted);line-height:1.65;">Overseeing overnight camps where discipline meets discomfort — the conditions under which I have seen the clearest things about how people lead and how they follow.</p>
+            </div>
+          </div>
+
+          <div style="margin-top:2.5rem;padding-top:1.8rem;border-top:1px solid var(--sv-rule);">
+            <p style="font-size:0.88rem;font-family:var(--f-body);line-height:1.9;color:var(--sv-muted);font-style:italic;">
+              What the brigade has taught me is not how to give orders, but when not to. Knowing when to step back so others step forward is the harder and more important skill.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </div><!-- end sv-world -->
+
+  <!-- ─── WRITING (Arrival aesthetic) ─────────────────────────────── -->
+  <section id="writing" class="ar-world" style="padding:6rem 0 8rem;">
+
+    <div style="max-width:660px;margin:0 auto;padding:0 2rem 4rem;text-align:center;" class="reveal">
+      <p class="t-label" style="color:var(--ar-gold);opacity:0.6;margin-bottom:1rem;letter-spacing:0.45em;">English Talent Development Programme</p>
+      <h2 class="t-section" style="color:#fff;letter-spacing:0.12em;margin-bottom:1.2rem;">Writing</h2>
+      <div style="width:3rem;height:1px;background:var(--ar-gold);opacity:0.35;margin:0 auto;"></div>
+    </div>
+
+    <!-- Piece 1 — Poem -->
+    <div class="piece reveal">
+      <p class="piece-genre">Poem</p>
+      <h3 class="piece-title">On Latitude</h3>
+      <p class="piece-meta">2025 · English Talent Development Programme</p>
+      <div class="piece-text">They gave me a line and called it authority —
+a latitude, they said, which is just a word
+for how far you are allowed to stray
+from the place you were assigned to stand.
+
+I traced it in meetings, in memos,
+in the careful way I held my voice
+when someone asked me what I thought
+and I knew the answer would cost something.
+
+A line, I've come to understand,
+is not a cage. It is a question:
+how much of yourself can you pour
+into the distance between the rule
+and the person the rule was written for?
+
+The answer is everything.
+That is the only leadership there is.</div>
+      <p class="piece-reflection">This poem came from a single question during a Prefectorial Board meeting: what does it mean to have authority without losing the ability to listen? I don't think I answered it cleanly — but I think that's the point.</p>
+    </div>
+
+    <!-- Piece 2 — Prose -->
+    <div class="piece reveal">
+      <p class="piece-genre">Prose Reflection</p>
+      <h3 class="piece-title">The Architecture of Not-Knowing</h3>
+      <p class="piece-meta">2025 · English Talent Development Programme</p>
+      <div class="piece-text prose">There is a kind of confidence that I have come to distrust — the kind that arrives already assembled, that never pauses before speaking, that treats uncertainty as an enemy to be defeated rather than a condition to be lived in.
+
+I am sixteen. I know almost nothing. I know this in the way that I know my own name — not as an admission of weakness but as the most honest statement I can make about where I am standing. And yet the world rewards the appearance of knowing. Meetings reward it. Leadership structures reward it. The boy who raises his hand first is remembered; the boy who thinks longest is often forgotten.
+
+What I want to practise — and this is not easy to say without sounding self-important — is the architecture of not-knowing. The deliberate building of spaces in which a question can live before it becomes an answer. The discipline of sitting with something unresolved long enough for it to show you its real shape.
+
+I have been a prefect long enough to know that the worst decisions I have seen come from people who were afraid of looking undecided. And the best ones came from people who were willing to say: I don't know yet. Let's find out together.</div>
+      <p class="piece-reflection">I wrote this after a difficult session planning a school event that didn't go as expected. What struck me wasn't the failure but how quickly everyone rushed to explain it away. I wanted to stay with what had actually happened a little longer.</p>
+    </div>
+
+    <!-- Piece 3 — Poem -->
+    <div class="piece reveal">
+      <p class="piece-genre">Poem</p>
+      <h3 class="piece-title">After the Rain</h3>
+      <p class="piece-meta">2025 · English Talent Development Programme</p>
+      <div class="piece-text">You forget, in the middle of it,
+that the rain ever stops.
+
+It becomes the only weather —
+this particular grey, this particular cold,
+the sound of everything coming down at once.
+
+And then it stops.
+
+And the silence has a shape
+you hadn't noticed before.
+The road holds its reflection a moment longer
+than it needs to.
+
+This is the part I am always late to —
+the morning after the long thing,
+when the difficulty has become ordinary
+and what is left is just the world,
+wet and returning to itself,
+asking nothing.
+
+I am learning to stay here.
+To not immediately fill the quiet
+with the next hard thing.
+To let the road keep its reflection
+for as long as it wants.</div>
+      <p class="piece-reflection">Written at the end of a long training camp. There's something about the silence after sustained effort that I keep coming back to — the particular quality of rest that you only get when you've genuinely been tired.</p>
+    </div>
+
+  </section>
+
+  <!-- ─── FOOTER ─────────────────────────────────────────────────────── -->
+  <footer>
+    <p class="footer-contact">Get in touch</p>
+    <a href="mailto:limyongliang@icloud.com">limyongliang@icloud.com</a>
+    <p class="footer-copyright">© 2025 Lim Yong Liang · Catholic High School, Singapore</p>
+  </footer>
+
+</Base>
+
+<script>
+  import gsap from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+  import { RainSystem } from "../scripts/rain.js";
+  import { runThresholdScene } from "../scripts/threshold.js";
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  // ── Rain setup ────────────────────────────────────────────────────
+  const rain = new RainSystem("rain-canvas");
+
+  // Ramp rain intensity 0.28 → 1 as hero scrolls away
+  ScrollTrigger.create({
+    trigger: "#hero",
+    start: "top top",
+    end: "bottom top",
+    onUpdate: (self) => {
+      const t = self.progress;
+      rain.setIntensity(0.28 + t * 0.72);
+    },
+  });
+
+  // ── Threshold scene ───────────────────────────────────────────────
+  let thresholdFired = false;
+  ScrollTrigger.create({
+    trigger: "#threshold",
+    start: "top 80%",
+    onEnter: async () => {
+      if (thresholdFired) return;
+      thresholdFired = true;
+
+      // Intensify rain to max, then fade out
+      rain.setIntensity(1);
+      setTimeout(() => rain.fadeOut(900), 300);
+
+      const canvas = document.getElementById("threshold-canvas");
+      await runThresholdScene(canvas);
+
+      // Reveal "through the glass" text
+      const txt = document.getElementById("threshold-text");
+      if (txt) txt.style.opacity = "1";
+    },
+  });
+
+  // ── Scroll reveals ────────────────────────────────────────────────
+  const revealEls = document.querySelectorAll(".reveal");
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add("visible");
+          io.unobserve(e.target);
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+  );
+  revealEls.forEach((el) => io.observe(el));
+
+  // ── Nav light mode after threshold ───────────────────────────────
+  const nav = document.getElementById("main-nav");
+  ScrollTrigger.create({
+    trigger: "#sv-world-start",
+    start: "top 20%",
+    onEnter: () => nav?.classList.add("light"),
+    onLeaveBack: () => nav?.classList.remove("light"),
+  });
+
+  ScrollTrigger.create({
+    trigger: "#writing",
+    start: "top 20%",
+    onEnter: () => nav?.classList.remove("light"),
+    onLeaveBack: () => nav?.classList.add("light"),
+  });
+</script>
